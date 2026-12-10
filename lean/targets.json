@@ -24,6 +24,30 @@
           "value": "该恒等式给出一族二进制词的不同自交织结果数。这些词由 $k-2$ 个 1 接两个 0 组成，当 $k$ 充分大时，结果数恰为三角数。"
         }
       },
+      "review": {
+        "boundary_cases": "For the lower admissible exponent k = 3, the index is 4 and the quotient is 3. At an empty operand the shuffle has one completion. Raising an eventual witness makes use of only positive binary numerals.",
+        "correspondence": {
+          "conclusion": "For every natural k on the chosen tail, the distinct output count for the binary word of 2^k−4 equals the exact triangular integer k(k−1)/2.",
+          "correspondence": "Reversed base-two digits encode the source word. The two recursive head choices enumerate complete interleavings and the finite set counts each distinct word once. Nat arithmetic agrees with the displayed formula on the chosen tail.",
+          "definitions": "The heading defines the sequence for the ordinary binary representation. COMMENTS points to A191755 for self-shuffles, and EXAMPLE makes it explicit that copy labels identify schedules while the count identifies equal output words.",
+          "hypotheses": "The source places each identity in a sufficiently large tail. Adjoining K ≥ 3 preserves eventuality and ensures positivity, while k ≥ K supplies the bound for each instance.",
+          "reviewer": "site-review-ufJDxjX-DxdvxoitIGBxQZSurIIS089glk7tOA4oOpU",
+          "scope": "This review covers only the second of the nine OEIS identities. The fixed TrureTuring theorem later proves the entire assertion with K = 3. The plus-one identity is the seventh and has its own registration.",
+          "source_statement": "OEIS A193020 COMMENTS, second paragraph, identity 2 of 9, gives a(2^k-4)=k*(k-1)/2 with the shared eventual lower-bound caveat."
+        },
+        "dependencies": "The frozen target depends on Mathlib for digits, lists, finite sets and natural arithmetic. The proof submission separately pins the TrureTuring declaration and relates its shuffle function to the frozen one.",
+        "domains": "The exponent and threshold range over Nat. The inputs of a are positive natural numbers throughout the tail. Binary words are finite lists of Booleans and the count is a natural number.",
+        "evidence": {
+          "audit_sha256": "da58ab0d961ec76433d4d5a2e5e81c259b90ac9bad69430707b446b9a66a8860",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f79c3927894240d7e1eb3a2ded728f426fa4ffec9ebf5bd9d376b4f1b62c23b"
+        },
+        "nonvacuity": "Every admissible threshold includes k = K and all larger naturals. Every resulting index supplies a finite word with at least one complete interleaving.",
+        "preparer": "site-publication-e1c8577874a569bc8f6b7969f126c6d3caeb32eb",
+        "reviewer": "site-review-ufJDxjX-DxdvxoitIGBxQZSurIIS089glk7tOA4oOpU",
+        "source_sha256": "8baf07244a6ffc9b36a18ff00ed7f56b2e931458e187a0575c9a5c0594b34b3e",
+        "target_digest": "2675fa38a67a7b5ccc682f09b992f69825bbd80b88857a4f7e10c72dd0a11947"
+      },
       "source": {
         "authors": [
           "John W. Layman"
@@ -34,7 +58,7 @@
         "revision": "e1c8577874a569bc8f6b7969f126c6d3caeb32eb",
         "sha256": "8baf07244a6ffc9b36a18ff00ed7f56b2e931458e187a0575c9a5c0594b34b3e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2675fa38a67a7b5ccc682f09b992f69825bbd80b88857a4f7e10c72dd0a11947"
     }
   }
