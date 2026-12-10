@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111309-E0B6-A193020MinusFourEventualIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, write its ordinary binary expansion as a word with no leading zeros. A self-shuffle interleaves two copies of that word, using every digit of both copies and preserving the order of the digits in each copy. Let $a(n)$ count the distinct resulting words, so that each word is counted once.\n\nShow that there is a natural number $K\\ge 3$ such that every natural number $k\\ge K$ satisfies\n\n$$a(2^k-4)=\\frac{k(k-1)}{2}.$$",
+          "title": "OEIS A193020 minus-four conjecture on distinct binary self-shuffles",
+          "value": "The identity gives an exact triangular count of the distinct self-shuffles of the binary words consisting of $k-2$ ones followed by two zeros, for all sufficiently large $k$."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，将它写成无前导零的二进制词。取这个词的两个副本，用完两个副本中的全部数字，并保持每个副本内的数字顺序，所得的词称为一个自交织结果。设 $a(n)$ 为不同结果的个数，每个结果只计一次。\n\n证明存在自然数 $K\\ge 3$，使得每个满足 $k\\ge K$ 的自然数 $k$ 都满足\n\n$$a(2^k-4)=\\frac{k(k-1)}{2}.$$",
+          "title": "OEIS A193020 关于二进制词不同自交织结果数的减四猜想",
+          "value": "该恒等式给出一族二进制词的不同自交织结果数。这些词由 $k-2$ 个 1 接两个 0 组成，当 $k$ 充分大时，结果数恰为三角数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John W. Layman"
+        ],
+        "locator": "COMMENTS, second paragraph, second identity, “a(2^k-4)=k*(k-1)/2”, under the common caveat that k must exceed a certain lower bound.",
+        "path": "README.md",
+        "prior_credit": "John W. Layman and the OEIS contributors stated the conjecture. The fixed TrureTuring theorem D5.S1.Words.DoubleTailShuffleSupport.result proves the entire identity for all $k$ from the threshold $K=3$.",
+        "revision": "e1c8577874a569bc8f6b7969f126c6d3caeb32eb",
+        "sha256": "8baf07244a6ffc9b36a18ff00ed7f56b2e931458e187a0575c9a5c0594b34b3e"
+      },
+      "state": "preparing",
+      "target_digest": "2675fa38a67a7b5ccc682f09b992f69825bbd80b88857a4f7e10c72dd0a11947"
+    }
+  }
 }
