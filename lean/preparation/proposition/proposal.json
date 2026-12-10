@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, write its ordinary binary expansion as a word with no leading zeros.",
+      "id": "ordinary-binary-word",
+      "lean_fragment": "def OEISA193020.binaryWord (n : Nat) : List Bool :=\n  (Nat.digits 2 n).reverse.map (fun digit => digit == 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A self-shuffle interleaves two copies of that word, using every digit of both copies and preserving the order of the digits in each copy.",
+      "id": "complete-order-preserving-shuffle",
+      "lean_fragment": "def OEISA193020.ordinaryShuffles : List Bool → List Bool → List (List Bool)\n  | [], right => [right]\n  | left, [] => [left]\n  | a :: left, b :: right =>\n      (OEISA193020.ordinaryShuffles left (b :: right)).map (List.cons a) ++\n        (OEISA193020.ordinaryShuffles (a :: left) right).map (List.cons b)\ntermination_by left right => left.length + right.length\ndecreasing_by all_goals simp_wf <;> omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the distinct resulting words, so that each word is counted once.",
+      "id": "distinct-output-count",
+      "lean_fragment": "def OEISA193020.distinctSelfShuffleCount (n : Nat) : Nat :=\n  let word := OEISA193020.binaryWord n\n  ((OEISA193020.ordinaryShuffles word word).toFinset).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there is a natural number $K\\ge 3$ such that every natural number $k\\ge K$ satisfies",
+      "id": "eventual-minus-four-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ K : Nat, 3 ≤ K ∧ ∀ k : Nat, K ≤ k →\n    OEISA193020.distinctSelfShuffleCount (2 ^ k - 4) = k * (k - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower bound $K\\ge 3$ ensures that every input $2^k-4$ is positive. The product $k(k-1)$ is even, so its quotient by $2$ is an integer.",
+      "id": "positive-indices-and-exact-quotient",
+      "lean_fragment": "  ∃ K : Nat, 3 ≤ K ∧ ∀ k : Nat, K ≤ k →\n    OEISA193020.distinctSelfShuffleCount (2 ^ k - 4) = k * (k - 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e1c8577874a569bc8f6b7969f126c6d3caeb32eb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the second conjecture in COMMENTS, keeping its existential threshold and the universal tail. It represents distinct output words by finite-set cardinality.",
+      "credit": "OEIS A193020 credits the entry to John W. Layman, dated July 14, 2011. The conjectures are stated in its COMMENTS paragraph. The full later formal proof is credited to TrureTuring at the fixed declaration DoubleTailShuffleSupport.result.",
+      "motivation": "The conjecture predicts a triangular count for the distinct self-shuffles of a family of ordinary binary words ending in two zeros.",
+      "statement": "For a positive integer $n$, write its ordinary binary expansion as a word with no leading zeros. A self-shuffle interleaves two copies of that word, using every digit of both copies and preserving the order of the digits in each copy. Let $a(n)$ count the distinct resulting words, so that each word is counted once.\n\nShow that there is a natural number $K\\ge 3$ such that every natural number $k\\ge K$ satisfies\n\n$$a(2^k-4)=\\frac{k(k-1)}{2}.$$",
+      "title": "OEIS A193020 minus-four conjecture on distinct binary self-shuffles"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化 COMMENTS 的第二个猜想，保留存在阈值与阈值以上的全称量词，并用有限集合的基数统计不同的输出词。",
+      "credit": "OEIS A193020 的条目署名是 John W. Layman，日期为 2011 年 7 月 14 日。猜想载于条目 COMMENTS。其后完整的形式化证明归于 TrureTuring 的固定声明 DoubleTailShuffleSupport.result。",
+      "motivation": "这条猜想预测一族以两个零结尾的普通二进制词，其不同自交织结果的个数恰为三角数。",
+      "statement": "对每个正整数 $n$，将它写成无前导零的二进制词。取这个词的两个副本，用完两个副本中的全部数字，并保持每个副本内的数字顺序，所得的词称为一个自交织结果。设 $a(n)$ 为不同结果的个数，每个结果只计一次。\n\n证明存在自然数 $K\\ge 3$，使得每个满足 $k\\ge K$ 的自然数 $k$ 都满足\n\n$$a(2^k-4)=\\frac{k(k-1)}{2}.$$",
+      "title": "OEIS A193020 关于二进制词不同自交织结果数的减四猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111309-E0B6-A193020MinusFourEventualIdentity",
+  "review_scope": {
+    "boundary_cases": "For the lower admissible exponent k = 3, the index is 4 and the quotient is 3. At an empty operand the shuffle has one completion. Raising an eventual witness makes use of only positive binary numerals.",
+    "correspondence": {
+      "conclusion": "For every natural k on the chosen tail, the distinct output count for the binary word of 2^k−4 equals the exact triangular integer k(k−1)/2.",
+      "correspondence": "Reversed base-two digits encode the source word. The two recursive head choices enumerate complete interleavings and the finite set counts each distinct word once. Nat arithmetic agrees with the displayed formula on the chosen tail.",
+      "definitions": "The heading defines the sequence for the ordinary binary representation. COMMENTS points to A191755 for self-shuffles, and EXAMPLE makes it explicit that copy labels identify schedules while the count identifies equal output words.",
+      "hypotheses": "The source places each identity in a sufficiently large tail. Adjoining K ≥ 3 preserves eventuality and ensures positivity, while k ≥ K supplies the bound for each instance.",
+      "reviewer": "site-review-ufJDxjX-DxdvxoitIGBxQZSurIIS089glk7tOA4oOpU",
+      "scope": "This review covers only the second of the nine OEIS identities. The fixed TrureTuring theorem later proves the entire assertion with K = 3. The plus-one identity is the seventh and has its own registration.",
+      "source_statement": "OEIS A193020 COMMENTS, second paragraph, identity 2 of 9, gives a(2^k-4)=k*(k-1)/2 with the shared eventual lower-bound caveat."
+    },
+    "dependencies": "The frozen target depends on Mathlib for digits, lists, finite sets and natural arithmetic. The proof submission separately pins the TrureTuring declaration and relates its shuffle function to the frozen one.",
+    "domains": "The exponent and threshold range over Nat. The inputs of a are positive natural numbers throughout the tail. Binary words are finite lists of Booleans and the count is a natural number.",
+    "nonvacuity": "Every admissible threshold includes k = K and all larger naturals. Every resulting index supplies a finite word with at least one complete interleaving.",
+    "preparer": "site-publication-e1c8577874a569bc8f6b7969f126c6d3caeb32eb",
+    "reviewer": "site-review-ufJDxjX-DxdvxoitIGBxQZSurIIS089glk7tOA4oOpU",
+    "source_sha256": "8baf07244a6ffc9b36a18ff00ed7f56b2e931458e187a0575c9a5c0594b34b3e",
+    "target_digest": "2675fa38a67a7b5ccc682f09b992f69825bbd80b88857a4f7e10c72dd0a11947"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John W. Layman"
+    ],
+    "locator": "COMMENTS, second paragraph, second identity, “a(2^k-4)=k*(k-1)/2”, under the common caveat that k must exceed a certain lower bound.",
+    "path": "README.md",
+    "prior_credit": "John W. Layman and the OEIS contributors stated the conjecture. The fixed TrureTuring theorem D5.S1.Words.DoubleTailShuffleSupport.result proves the entire identity for all $k$ from the threshold $K=3$.",
+    "revision": "e1c8577874a569bc8f6b7969f126c6d3caeb32eb",
+    "sha256": "8baf07244a6ffc9b36a18ff00ed7f56b2e931458e187a0575c9a5c0594b34b3e"
+  },
+  "source_digest": "8baf07244a6ffc9b36a18ff00ed7f56b2e931458e187a0575c9a5c0594b34b3e",
+  "sources": {
+    "README.md": {
+      "sha256": "8baf07244a6ffc9b36a18ff00ed7f56b2e931458e187a0575c9a5c0594b34b3e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The digits of the ordinary binary numeral, most significant first. -/\ndef OEISA193020.binaryWord (n : Nat) : List Bool :=\n  (Nat.digits 2 n).reverse.map (fun digit => digit == 1)\n\n/-- Consume both words in order, keeping one entry for each interleaving. -/\ndef OEISA193020.ordinaryShuffles : List Bool → List Bool → List (List Bool)\n  | [], right => [right]\n  | left, [] => [left]\n  | a :: left, b :: right =>\n      (OEISA193020.ordinaryShuffles left (b :: right)).map (List.cons a) ++\n        (OEISA193020.ordinaryShuffles (a :: left) right).map (List.cons b)\ntermination_by left right => left.length + right.length\ndecreasing_by all_goals simp_wf <;> omega\n\n/-- Count each distinct output word of the self-shuffle once. -/\ndef OEISA193020.distinctSelfShuffleCount (n : Nat) : Nat :=\n  let word := OEISA193020.binaryWord n\n  ((OEISA193020.ordinaryShuffles word word).toFinset).card\n\ndef wishpool_target_prop : Prop :=\n  ∃ K : Nat, 3 ≤ K ∧ ∀ k : Nat, K ≤ k →\n    OEISA193020.distinctSelfShuffleCount (2 ^ k - 4) = k * (k - 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "2675fa38a67a7b5ccc682f09b992f69825bbd80b88857a4f7e10c72dd0a11947"
+  },
+  "target_id": "proposition"
+}
